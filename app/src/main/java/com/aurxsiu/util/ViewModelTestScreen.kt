@@ -13,7 +13,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
-
+/**
+ * 这玩意在导航栏中如果重新进入状态会重新清除,我认为可能是重新创建了
+ * TODO: 如何保存状态(我觉得实在不行数据库吧...)
+ * */
 class aur_view_model : ViewModel() {
     var content by mutableIntStateOf(0)
         private set

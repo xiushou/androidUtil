@@ -56,7 +56,8 @@ enum class Destination(
     VIEWMODEL("view_model", "ViewModel", "ViewModel"),
     SONGS("songs", "Songs", "Songs"),
     ALBUM("album", "Album", "Album"),
-    PLAYLISTS("playlist", "Playlist", "Playlist");
+    PLAYLISTS("playlist", "Playlist", "Playlist"),
+    BUTTON_FOR_TEST("button for test", "Button for test", "Button for test");
 
     val screen: @Composable () -> Unit
         get() = when (this) {
@@ -75,6 +76,12 @@ enum class Destination(
             VIEWMODEL -> {
                 { ViewModelTestScreen_starter() }
             }
+
+            BUTTON_FOR_TEST -> {
+                { TestSimpleFunctionScreen() }
+            }
+
+
         }
 }
 
