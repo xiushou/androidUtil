@@ -36,4 +36,3 @@ fun PlaylistScreen(modifier: Modifier = Modifier) {
         Text("Playlist Screen")
     }
 }
-

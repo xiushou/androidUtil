@@ -26,10 +26,13 @@ class MainActivity : ComponentActivity() {
                     navigatorModel.changeDestination(it)
                 }
             )
-            /*val aur_model: aur_view_model = viewModel()
-            val content = aur_model.content
-            ViewModelTestScreen(content, { aur_model.change_content() })
-*/
+
+//            PlayerHost()
+//            PartialBottomSheet()
+//            AudioTransmitorScreen_starter()
+//            SimpleBottomSheetScaffoldSample()
+
+//            AnimatedPlayerHost()
         }
     }
 }

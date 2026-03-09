@@ -36,7 +36,6 @@ import kotlinx.coroutines.launch
 import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.CoroutineScope
 
 class navigator_model : ViewModel() {
@@ -143,19 +142,6 @@ fun main_activity(
         },
     ) {
         Scaffold(
-            /*floatingActionButton = {
-                ExtendedFloatingActionButton(
-                    text = { Text("Show drawer") },
-                    icon = { Icon(Icons.Filled.Add, contentDescription = "") },
-                    onClick = {
-                        scope.launch {
-                            drawerState.apply {
-                                if (isClosed) open() else close()
-                            }
-                        }
-                    }
-                )
-            }*/
             topBar = {
                 TopAppBar(
                     title = { Text(text = Destination.values()[selectedDestination].label) },
