@@ -1,5 +1,7 @@
 package com.aurxsiu.util
 
+import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -11,14 +13,6 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            /* UtilTheme {
-                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                     Greeting(
-                         name = "Android",
-                         modifier = Modifier.padding(innerPadding)
-                     )
-                 }
-             }*/
             val navigatorModel = viewModel<navigator_model>()
             main_activity(
                 selectedDestination = navigatorModel.selectedDestination,
@@ -27,13 +21,21 @@ class MainActivity : ComponentActivity() {
                 }
             )
 
-//            PlayerHost()
-//            PartialBottomSheet()
-//            AudioTransmitorScreen_starter()
-//            SimpleBottomSheetScaffoldSample()
-
-//            AnimatedPlayerHost()
         }
+
+        //必须申请通知权限后才能发送前台通知
+        if (Build.VERSION.SDK_INT >= 33) {
+            requestPermissions(
+                arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+                1
+            )
+        }
+
+        NotificationChannels.createChannels(this)
+
+        //发送前台通知来保活,需要一定的权限并注册服务
+        val intent = Intent(this, MyForegroundService::class.java)
+        startForegroundService(intent)
     }
 }
 

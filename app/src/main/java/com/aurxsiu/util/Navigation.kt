@@ -22,12 +22,14 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModel
+import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -54,10 +56,12 @@ enum class Destination(
 ) {
 
     VIEWMODEL("view_model", "ViewModel", "ViewModel"),
+    BUTTON_FOR_TEST("button for test", "Button for test", "Button for test"),
+    PREVIEW("preview", "Preview", "Preview"),
     SONGS("songs", "Songs", "Songs"),
     ALBUM("album", "Album", "Album"),
     PLAYLISTS("playlist", "Playlist", "Playlist"),
-    BUTTON_FOR_TEST("button for test", "Button for test", "Button for test");
+    ;
 
     val screen: @Composable () -> Unit
         get() = when (this) {
@@ -81,6 +85,9 @@ enum class Destination(
                 { TestSimpleFunctionScreen() }
             }
 
+            PREVIEW -> {
+                { ComposePreviewList() }
+            }
 
         }
 }
@@ -93,7 +100,8 @@ fun AppNavHost(
 ) {
     NavHost(
         navController,
-        startDestination = startDestination.route
+        startDestination = startDestination.route,
+        modifier = modifier
     ) {
         Destination.entries.forEach { destination ->
             composable(destination.route) {
@@ -113,6 +121,21 @@ fun main_activity(
 
     val navController = rememberNavController()
     val startDestination = Destination.SONGS
+
+    DisposableEffect(navController) {
+        val listener = NavController.OnDestinationChangedListener { _, destination, _ ->
+            val destRoute = destination.route
+            Destination.entries.forEachIndexed { index, dest ->
+                if (dest.route == destRoute) {
+                    changeDestination(index)
+                }
+            }
+        }
+        navController.addOnDestinationChangedListener(listener)
+        onDispose {
+            navController.removeOnDestinationChangedListener(listener)
+        }
+    }
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
