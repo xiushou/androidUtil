@@ -2,29 +2,45 @@ package com.aurxsiu.util
 
 
 import android.app.NotificationManager
+import android.content.ContentValues
 import android.content.Context
+import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.net.wifi.WifiNetworkSpecifier
+import android.os.Environment
+import android.provider.MediaStore
 import android.util.Log
 import android.widget.Toast
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.NotificationCompat
 import com.aurxsiu.util.NotificationChannels.NORMAL_CHANNEL_ID
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.qrcode.QRCodeWriter
 
 //把测试函数放到Button里
 @Composable
 fun TestSimpleFunctionScreen(modifier: Modifier = Modifier) {
     var context = LocalContext.current
+    var qrText by remember { mutableStateOf("Hello QR") }
+
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
@@ -34,9 +50,91 @@ fun TestSimpleFunctionScreen(modifier: Modifier = Modifier) {
 //            test_function(context,"hello")
 //            test_notification(context)
             test_wifi_connect(context,"3-433","12345678")
+            qrText = "WIFI:T:WPA;S:MyWifi;P:12345678;;"
         }) { Text(text = "test button") }
     }
+
+    QRCodeView(qrText)
+
 }
+
+@Composable
+fun QRCodeView(content: String) {
+    val context = LocalContext.current
+
+    val bitmap = remember(content) {
+        generateQRCode(content)
+    }
+
+    Image(
+        bitmap = bitmap.asImageBitmap(),
+        contentDescription = "QR Code",
+        modifier = Modifier
+            .pointerInput(Unit) {
+                detectTapGestures(
+                    onLongPress = {
+                        val success = saveBitmapToGallery(
+                            context,
+                            bitmap,
+                            "qrcode_${System.currentTimeMillis()}"
+                        )
+
+                        Toast.makeText(
+                            context,
+                            if (success) "已保存到相册" else "保存失败",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                )
+            }
+    )
+}
+
+fun saveBitmapToGallery(context: Context, bitmap: Bitmap, fileName: String): Boolean {
+    val values = ContentValues().apply {
+        put(MediaStore.Images.Media.DISPLAY_NAME, "$fileName.png")
+        put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+        put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES)
+        put(MediaStore.Images.Media.IS_PENDING, 1)
+    }
+
+    val resolver = context.contentResolver
+    val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+        ?: return false
+
+    resolver.openOutputStream(uri).use { out ->
+        if (out == null || !bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) {
+            return false
+        }
+    }
+
+    values.clear()
+    values.put(MediaStore.Images.Media.IS_PENDING, 0)
+    resolver.update(uri, values, null, null)
+
+    return true
+}
+
+
+fun generateQRCode(content: String, size: Int = 500): Bitmap {
+    val writer = QRCodeWriter()
+    val bitMatrix = writer.encode(content, BarcodeFormat.QR_CODE, size, size)
+
+    val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.RGB_565)
+
+    for (x in 0 until size) {
+        for (y in 0 until size) {
+            bitmap.setPixel(
+                x,
+                y,
+                if (bitMatrix[x, y]) android.graphics.Color.BLACK
+                else android.graphics.Color.WHITE
+            )
+        }
+    }
+    return bitmap
+}
+
 fun test_wifi_connect(context: Context,ssid: String, password: String){
     val specifier = WifiNetworkSpecifier.Builder()
         .setSsid(ssid)
