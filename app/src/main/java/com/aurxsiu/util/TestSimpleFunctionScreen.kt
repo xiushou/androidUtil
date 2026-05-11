@@ -1,8 +1,15 @@
 package com.aurxsiu.util
 
 
+import android.R.attr.password
 import android.app.NotificationManager
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
+import android.net.wifi.WifiNetworkSpecifier
+import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,18 +32,52 @@ fun TestSimpleFunctionScreen(modifier: Modifier = Modifier) {
     ) {
         Button(onClick = {
             //compose函数只能在compose渲染阶段调用,不能在回调函数中使用,所以必须先在外围获取context后传入
-            test_function(context)
-            test_notification(context)
+//            test_function(context,"hello")
+//            test_notification(context)
+            test_wifi_connect(context,"3-433","12345678")
         }) { Text(text = "test button") }
     }
 }
+fun test_wifi_connect(context: Context,ssid: String, password: String){
+    val specifier = WifiNetworkSpecifier.Builder()
+        .setSsid(ssid)
+        .setWpa2Passphrase(password) // 如果是 WPA3 用 setWpa3Passphrase
+        .build()
 
-//最简单的测试函数->发送一个提示
-fun test_function(context: Context) {
-    Toast.makeText(context, "Hello", Toast.LENGTH_SHORT).show()
+    val request = NetworkRequest.Builder()
+        .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+        .setNetworkSpecifier(specifier)
+        .build()
+
+    val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+
+    cm.requestNetwork(request, object : ConnectivityManager.NetworkCallback() {
+
+        override fun onAvailable(network: Network) {
+            super.onAvailable(network)
+
+            // 让当前 App 使用这个 WiFi
+            cm.bindProcessToNetwork(network)
+
+            Log.d("AURXSIU_WiFi", "连接成功")
+
+            test_function(context,"success!")
+        }
+
+        override fun onUnavailable() {
+            super.onUnavailable()
+            Log.e("AURXSIU_WiFi", "连接失败")
+        }
+    })
 }
 
-//TODO:确保消息能够复活
+
+//最简单的测试函数->发送一个提示
+fun test_function(context: Context,content: String) {
+    Toast.makeText(context, content, Toast.LENGTH_SHORT).show()
+}
+
+//需求无法实现,安卓对界面的控制太严了,突破不了,无法实现通知能够完全展示内容
 fun test_notification(context: Context) {
     val notification = NotificationCompat.Builder(context, NORMAL_CHANNEL_ID)
         //显示56个中文字符

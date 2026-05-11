@@ -1,6 +1,8 @@
 package com.aurxsiu.util
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -36,6 +38,13 @@ class MainActivity : ComponentActivity() {
         //发送前台通知来保活,需要一定的权限并注册服务
         val intent = Intent(this, MyForegroundService::class.java)
         startForegroundService(intent)
+
+        //申请权限用于连接WIFI
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
+            != PackageManager.PERMISSION_GRANTED) {
+
+            requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), 1)
+        }
     }
 }
 
