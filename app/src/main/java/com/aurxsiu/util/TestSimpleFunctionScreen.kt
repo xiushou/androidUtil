@@ -1,7 +1,6 @@
 package com.aurxsiu.util
 
 
-import android.R.attr.password
 import android.app.NotificationManager
 import android.content.Context
 import android.net.ConnectivityManager

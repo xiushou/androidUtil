@@ -174,7 +174,7 @@ fun main_activity(
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text(text = Destination.values()[selectedDestination].label) },
+                    title = { Text(text = Destination.entries[selectedDestination].label) },
                     navigationIcon = {
                         IconButton(onClick = {
                             change_navigator_state(drawerState, scope)

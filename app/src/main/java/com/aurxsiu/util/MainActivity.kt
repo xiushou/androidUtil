@@ -28,7 +28,7 @@ class MainActivity : ComponentActivity() {
         //必须申请通知权限后才能发送前台通知
         if (Build.VERSION.SDK_INT >= 33) {
             requestPermissions(
-                arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
                 1
             )
         }

@@ -12,7 +12,7 @@ object NotificationChannels {
 
     fun createChannels(context: Context) {
 
-        if (Build.VERSION.SDK_INT < 26) return
+        if (Build.VERSION.SDK_INT < 29) return
 
         val manager = context.getSystemService(NotificationManager::class.java)
 

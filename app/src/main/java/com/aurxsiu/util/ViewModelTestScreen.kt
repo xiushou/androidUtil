@@ -1,12 +1,8 @@
 package com.aurxsiu.util
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -15,8 +11,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 
@@ -36,7 +30,8 @@ class aur_view_model : ViewModel() {
 @Composable
 fun ViewModelTestScreen_starter() {
     val aur_model = viewModel<aur_view_model>()
-    ViewModelTestScreen(aur_model.content, { aur_model.change_content() })
+    //原型: ViewModelTestScreen(aur_model.content, { aur_model.change_content() })
+    ViewModelTestScreen(aur_model.content) { aur_model.change_content() }
 }
 
 @Composable
