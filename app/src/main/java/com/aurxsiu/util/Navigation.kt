@@ -61,6 +61,7 @@ enum class Destination(
     SONGS("songs", "Songs", "Songs"),
     ALBUM("album", "Album", "Album"),
     PLAYLISTS("playlist", "Playlist", "Playlist"),
+    CLOCK1("clock1", "Clock1", "Clock1")
     ;
 
     val screen: @Composable () -> Unit
@@ -87,6 +88,10 @@ enum class Destination(
 
             PREVIEW -> {
                 { ComposePreviewList() }
+            }
+
+            CLOCK1 -> {
+                { ClockView() }
             }
 
         }
