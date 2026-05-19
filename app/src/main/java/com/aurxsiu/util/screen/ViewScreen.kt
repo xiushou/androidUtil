@@ -1,4 +1,4 @@
-package com.aurxsiu.util
+package com.aurxsiu.util.screen
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

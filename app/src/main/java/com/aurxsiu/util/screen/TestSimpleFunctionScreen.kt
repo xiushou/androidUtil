@@ -1,10 +1,11 @@
-package com.aurxsiu.util
+package com.aurxsiu.util.screen
 
 
 import android.app.NotificationManager
 import android.content.ContentValues
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Color
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -32,6 +33,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.NotificationCompat
 import com.aurxsiu.util.NotificationChannels.NORMAL_CHANNEL_ID
+import com.aurxsiu.util.R
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
 
@@ -127,8 +129,8 @@ fun generateQRCode(content: String, size: Int = 500): Bitmap {
             bitmap.setPixel(
                 x,
                 y,
-                if (bitMatrix[x, y]) android.graphics.Color.BLACK
-                else android.graphics.Color.WHITE
+                if (bitMatrix[x, y]) Color.BLACK
+                else Color.WHITE
             )
         }
     }

@@ -1,4 +1,4 @@
-package com.aurxsiu.util
+package com.aurxsiu.util.screen
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -9,6 +9,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import kotlinx.coroutines.delay
 import java.util.Calendar
 import kotlin.math.cos
@@ -48,7 +50,7 @@ fun ClockView() {
                 color = Color.Black,
                 radius = radius,
                 center = center,
-                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 8f)
+                style = Stroke(width = 8f)
             )
 
             // 刻度
@@ -120,7 +122,7 @@ fun ClockView() {
 }
 
 
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawHand(
+private fun DrawScope.drawHand(
     center: Offset,
     length: Float,
     angle: Float,
