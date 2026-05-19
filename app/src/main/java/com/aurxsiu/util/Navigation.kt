@@ -38,6 +38,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavOptionsBuilder
 import com.aurxsiu.util.screen.AlbumScreen
 import com.aurxsiu.util.screen.ClockView
 import com.aurxsiu.util.screen.ComposePreviewList
@@ -178,7 +179,23 @@ fun main_activity(
                         NavigationDrawerItem(
                             selected = selectedDestination == index,
                             onClick = {
-                                navController.navigate(route = destination.route)
+                                navController.navigate(route = destination.route){
+                                    //这里面设置的是触发导航时导航到目标页面前的行为
+
+                                    //使得不重复创建新页面,复用旧页面
+                                    launchSingleTop = true
+
+                                    //使得返回页面时恢复状态,必须结合popUpTo中的saveState使用,saveState确保在离开页面时保存状态
+                                    //它和launchSingleTop的区别是launchSingleTop需要页面不被pop出导航栈,而restoreState和saveState可以允许页面被pop出导航栈
+                                    restoreState = true
+                                    //设置当用户导航前pop导航栈中页面直到startDestination,之后再导航到目标页面
+                                    // 这样写会使得导航栈中页面数量小于等于2,这样当用户按下系统返回键后,只会返回到startDestination
+                                    //用户按下系统返回键时,触发的是popBackStack(),它会销毁当前页面(和页面状态),返回到上一个页面中
+                                    popUpTo(navController.graph.startDestinationId) {
+                                        saveState = true
+                                    }
+
+                                }
                                 changeDestination(index)
                                 change_navigator_state(drawerState, scope)
                             },

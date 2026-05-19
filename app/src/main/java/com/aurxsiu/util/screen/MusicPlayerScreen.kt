@@ -1,97 +1,180 @@
 package com.aurxsiu.util.screen
 
+import androidx.compose.runtime.getValue
+import android.app.Application
+import android.content.Intent
 import android.media.MediaPlayer
 import android.net.Uri
-import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
+class MusicPlayerViewModel(
+    application: Application
+) : AndroidViewModel(application) {
 
-@Composable
-fun MusicPlayerScreen(
-) {
+    private val context = application.applicationContext
 
-    val activity = LocalContext.current
+    private val mediaPlayer = MediaPlayer()
 
-    var mediaPlayer by remember {
-        mutableStateOf<MediaPlayer?>(null)
+    private val _songName =
+        MutableStateFlow("未选择音乐")
+
+    val songName =
+        _songName.asStateFlow()
+
+    private val _isPlaying =
+        MutableStateFlow(false)
+
+    val isPlaying =
+        _isPlaying.asStateFlow()
+
+    private val _duration =
+        MutableStateFlow(1f)
+
+    val duration =
+        _duration.asStateFlow()
+
+    private val _currentPosition =
+        MutableStateFlow(0f)
+
+    val currentPosition =
+        _currentPosition.asStateFlow()
+
+    var currentUri: Uri? = null
+        private set
+
+    fun loadMusic(uri: Uri) {
+
+        context.contentResolver.takePersistableUriPermission(
+            uri,
+            Intent.FLAG_GRANT_READ_URI_PERMISSION
+        )
+
+        currentUri = uri
+
+        mediaPlayer.reset()
+
+        mediaPlayer.setDataSource(
+            context,
+            uri
+        )
+
+        mediaPlayer.prepare()
+
+        _duration.value =
+            mediaPlayer.duration.toFloat()
+
+        _songName.value =
+            uri.lastPathSegment ?: "未知歌曲"
+
+        _currentPosition.value = 0f
+
+        _isPlaying.value = false
     }
 
-    var isPlaying by remember {
-        mutableStateOf(false)
-    }
+    fun playOrPause() {
 
-    var currentPosition by remember {
-        mutableStateOf(0f)
-    }
+        if (mediaPlayer.isPlaying) {
 
-    var duration by remember {
-        mutableStateOf(1f)
-    }
+            mediaPlayer.pause()
 
-    var songName by remember {
-        mutableStateOf("未选择音乐")
-    }
+            _isPlaying.value = false
 
-    var selectedUri by remember {
-        mutableStateOf<Uri?>(null)
-    }
+        } else {
 
-    val launcher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument()
-    ) { uri ->
+            mediaPlayer.start()
 
-        if (uri != null) {
-
-            selectedUri = uri
-
-            activity.contentResolver.takePersistableUriPermission(
-                uri,
-                android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
-            )
-
-            mediaPlayer?.release()
-
-            mediaPlayer = MediaPlayer().apply {
-
-                setDataSource(activity, uri)
-
-                prepare()
-
-                duration = this.duration.toFloat()
-
-                songName =
-                    uri.lastPathSegment ?: "未知歌曲"
-            }
-
-            isPlaying = false
-            currentPosition = 0f
+            _isPlaying.value = true
         }
     }
 
-    LaunchedEffect(isPlaying, mediaPlayer) {
+    fun seekTo(position: Float) {
 
-        while (isPlaying && mediaPlayer != null) {
+        mediaPlayer.seekTo(position.toInt())
 
-            currentPosition =
-                mediaPlayer!!.currentPosition.toFloat()
+        _currentPosition.value = position
+    }
+
+    fun updateProgress() {
+
+        if (mediaPlayer.isPlaying) {
+
+            _currentPosition.value =
+                mediaPlayer.currentPosition.toFloat()
+        }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+
+        mediaPlayer.release()
+    }
+}
+
+@Composable
+fun MusicPlayerScreen(
+    viewModel: MusicPlayerViewModel = viewModel()
+) {
+
+    val songName by
+    viewModel.songName.collectAsState()
+
+    val isPlaying by
+    viewModel.isPlaying.collectAsState()
+
+    val currentPosition by
+    viewModel.currentPosition.collectAsState()
+
+    val duration by
+    viewModel.duration.collectAsState()
+
+    val launcher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.OpenDocument()
+        ) { uri ->
+
+            uri ?: return@rememberLauncherForActivityResult
+
+            viewModel.loadMusic(uri)
+        }
+
+    LaunchedEffect(isPlaying) {
+
+        while (isPlaying) {
+
+            viewModel.updateProgress()
 
             delay(500)
         }
@@ -124,15 +207,14 @@ fun MusicPlayerScreen(
                 style = MaterialTheme.typography.headlineSmall
             )
 
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(
+                modifier = Modifier.height(40.dp)
+            )
 
             Slider(
                 value = currentPosition,
                 onValueChange = {
-                    currentPosition = it
-                },
-                onValueChangeFinished = {
-                    mediaPlayer?.seekTo(currentPosition.toInt())
+                    viewModel.seekTo(it)
                 },
                 valueRange = 0f..duration,
                 modifier = Modifier.fillMaxWidth()
@@ -140,24 +222,32 @@ fun MusicPlayerScreen(
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement =
+                    Arrangement.SpaceBetween
             ) {
 
                 Text(
-                    text = formatTime(currentPosition.toInt()),
+                    text = formatTime(
+                        currentPosition.toInt()
+                    ),
                     color = Color.LightGray
                 )
 
                 Text(
-                    text = formatTime(duration.toInt()),
+                    text = formatTime(
+                        duration.toInt()
+                    ),
                     color = Color.LightGray
                 )
             }
 
-            Spacer(modifier = Modifier.height(30.dp))
+            Spacer(
+                modifier = Modifier.height(30.dp)
+            )
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(20.dp)
+                horizontalArrangement =
+                    Arrangement.spacedBy(20.dp)
             ) {
 
                 FloatingActionButton(
@@ -170,7 +260,8 @@ fun MusicPlayerScreen(
                 ) {
 
                     Icon(
-                        imageVector = Icons.Default.FolderOpen,
+                        imageVector =
+                            Icons.Default.FolderOpen,
                         contentDescription = null
                     )
                 }
@@ -178,16 +269,7 @@ fun MusicPlayerScreen(
                 FloatingActionButton(
                     onClick = {
 
-                        mediaPlayer?.let {
-
-                            if (isPlaying) {
-                                it.pause()
-                            } else {
-                                it.start()
-                            }
-
-                            isPlaying = !isPlaying
-                        }
+                        viewModel.playOrPause()
                     }
                 ) {
 
@@ -210,6 +292,7 @@ fun formatTime(ms: Int): String {
     val totalSeconds = ms / 1000
 
     val minutes = totalSeconds / 60
+
     val seconds = totalSeconds % 60
 
     return "%02d:%02d".format(
