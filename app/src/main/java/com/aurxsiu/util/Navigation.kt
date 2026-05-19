@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import com.aurxsiu.util.screen.AlbumScreen
 import com.aurxsiu.util.screen.ClockView
 import com.aurxsiu.util.screen.ComposePreviewList
+import com.aurxsiu.util.screen.MusicPlayerScreen
 import com.aurxsiu.util.screen.PlaylistScreen
 import com.aurxsiu.util.screen.SongsScreen
 import com.aurxsiu.util.screen.TestSimpleFunctionScreen
@@ -68,7 +69,8 @@ enum class Destination(
     SONGS("songs", "Songs", "Songs"),
     ALBUM("album", "Album", "Album"),
     PLAYLISTS("playlist", "Playlist", "Playlist"),
-    CLOCK1("clock1", "Clock1", "Clock1")
+    CLOCK1("clock1", "Clock1", "Clock1"),
+    MUSIC_PLAYER("music player","music player","music player")
     ;
 
     val screen: @Composable () -> Unit
@@ -99,6 +101,12 @@ enum class Destination(
 
             CLOCK1 -> {
                 { ClockView() }
+            }
+
+            MUSIC_PLAYER ->{
+                {
+                    MusicPlayerScreen()
+                }
             }
 
         }

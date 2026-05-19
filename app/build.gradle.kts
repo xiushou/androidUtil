@@ -46,6 +46,9 @@ dependencies {
     //二维码
     implementation("com.google.zxing:core:3.5.3")
 
+    //图标:Icons.Default(import androidx.compose.material.icons.Icons)
+    implementation("androidx.compose.material:material-icons-extended")
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
