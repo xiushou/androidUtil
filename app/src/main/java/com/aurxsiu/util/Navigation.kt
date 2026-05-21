@@ -48,6 +48,7 @@ import com.aurxsiu.util.screen.QrScanPage
 import com.aurxsiu.util.screen.SongsScreen
 import com.aurxsiu.util.screen.TestSimpleFunctionScreen
 import com.aurxsiu.util.screen.ViewModelTestScreen_starter
+import com.aurxsiu.util.screen.WifiQR.AppWifiQR
 import kotlinx.coroutines.CoroutineScope
 
 class navigator_model : ViewModel() {
@@ -74,6 +75,7 @@ enum class Destination(
     CLOCK1("clock1", "Clock1", "Clock1"),
     MUSIC_PLAYER("music player","music player","music player"),
     QR_SCAN("qr scan","qr scan","qr scan"),
+    WIFI_QR("wifi qr","wifi qr","wifi qr")
     ;
 
     val screen: @Composable () -> Unit
@@ -115,6 +117,12 @@ enum class Destination(
             QR_SCAN ->{
                 {
                     QrScanPage()
+                }
+            }
+
+            WIFI_QR ->{
+                {
+                    AppWifiQR()
                 }
             }
 
