@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.journeyapps.barcodescanner.CaptureActivity
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
-
+//扫码并显示扫码结果
 @Composable
 fun QrScanPage() {
 

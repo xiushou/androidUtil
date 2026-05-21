@@ -60,6 +60,7 @@ fun TestSimpleFunctionScreen(modifier: Modifier = Modifier) {
 
 }
 
+//显示QR的图片
 @Composable
 fun QRCodeView(content: String) {
     val context = LocalContext.current
@@ -91,7 +92,7 @@ fun QRCodeView(content: String) {
             }
     )
 }
-
+//将bitmap形式的二维码保存到相册中
 fun saveBitmapToGallery(context: Context, bitmap: Bitmap, fileName: String): Boolean {
     val values = ContentValues().apply {
         put(MediaStore.Images.Media.DISPLAY_NAME, "$fileName.png")
@@ -117,7 +118,7 @@ fun saveBitmapToGallery(context: Context, bitmap: Bitmap, fileName: String): Boo
     return true
 }
 
-
+//生成二维码的Bitmap
 fun generateQRCode(content: String, size: Int = 500): Bitmap {
     val writer = QRCodeWriter()
     val bitMatrix = writer.encode(content, BarcodeFormat.QR_CODE, size, size)
@@ -137,6 +138,7 @@ fun generateQRCode(content: String, size: Int = 500): Bitmap {
     return bitmap
 }
 
+//尝试连接指定wifi
 fun test_wifi_connect(context: Context,ssid: String, password: String){
     val specifier = WifiNetworkSpecifier.Builder()
         .setSsid(ssid)
