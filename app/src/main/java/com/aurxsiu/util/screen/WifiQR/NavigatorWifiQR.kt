@@ -4,8 +4,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Camera
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.QrCode
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -20,7 +22,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-
+import com.aurxsiu.util.screen.WifiQR.screen.QRGeneratorPage
+import com.aurxsiu.util.screen.WifiQR.screen.QrScanPage
 
 
 data class BottomNavItem(
@@ -30,7 +33,7 @@ data class BottomNavItem(
 )
 
 @Composable
-fun TextCompose(text: String){
+fun TextCompose(text: String) {
     Text(text)
 }
 
@@ -38,9 +41,8 @@ fun TextCompose(text: String){
 fun AppWifiQR() {
 
     val items = listOf(
-        BottomNavItem("首页", Icons.Default.Home,{Text("首页页面")}),
-        BottomNavItem("搜索", Icons.Default.Search,{Text("搜索页面")}),
-        BottomNavItem("我的", Icons.Default.Person,{Text("我的页面")})
+        BottomNavItem("生成", Icons.Default.Camera, { QRGeneratorPage() }),
+        BottomNavItem("设置", Icons.Default.QrCode, { QrScanPage() }),
     )
 
     var selectedIndex by remember {
@@ -79,7 +81,7 @@ fun AppWifiQR() {
                 .padding(padding),
             contentAlignment = Alignment.Center
         ) {
-                items.get(selectedIndex).screen()
+            items.get(selectedIndex).screen()
         }
     }
 }

@@ -38,13 +38,12 @@ import kotlinx.coroutines.launch
 import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavOptionsBuilder
 import com.aurxsiu.util.screen.AlbumScreen
 import com.aurxsiu.util.screen.ClockView
 import com.aurxsiu.util.screen.ComposePreviewList
 import com.aurxsiu.util.screen.MusicPlayerScreen
 import com.aurxsiu.util.screen.PlaylistScreen
-import com.aurxsiu.util.screen.QrScanPage
+import com.aurxsiu.util.screen.WifiQR.screen.QrScanPage
 import com.aurxsiu.util.screen.SongsScreen
 import com.aurxsiu.util.screen.TestSimpleFunctionScreen
 import com.aurxsiu.util.screen.ViewModelTestScreen_starter

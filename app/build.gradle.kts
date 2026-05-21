@@ -10,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId = "com.aurxsiu.util"
-        minSdk = 29
+        minSdk = 30
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
@@ -55,8 +55,12 @@ dependencies {
 //    implementation("androidx.camera:camera-view:1.4.2")
 //    implementation("com.google.mlkit:barcode-scanning:17.3.0")
 
+    //扫码
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
     implementation("com.google.zxing:core:3.5.3")
+
+    //json解析
+    implementation("com.google.code.gson:gson:2.9.0")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
