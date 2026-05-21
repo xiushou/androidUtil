@@ -166,6 +166,7 @@ fun test_wifi_connect(context: Context,ssid: String, password: String){
         override fun onUnavailable() {
             super.onUnavailable()
             Log.e("AURXSIU_WiFi", "连接失败")
+            test_function(context,"fail!")
         }
     })
 }

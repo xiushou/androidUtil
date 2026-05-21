@@ -44,6 +44,7 @@ import com.aurxsiu.util.screen.ClockView
 import com.aurxsiu.util.screen.ComposePreviewList
 import com.aurxsiu.util.screen.MusicPlayerScreen
 import com.aurxsiu.util.screen.PlaylistScreen
+import com.aurxsiu.util.screen.QrScanPage
 import com.aurxsiu.util.screen.SongsScreen
 import com.aurxsiu.util.screen.TestSimpleFunctionScreen
 import com.aurxsiu.util.screen.ViewModelTestScreen_starter
@@ -71,7 +72,8 @@ enum class Destination(
     ALBUM("album", "Album", "Album"),
     PLAYLISTS("playlist", "Playlist", "Playlist"),
     CLOCK1("clock1", "Clock1", "Clock1"),
-    MUSIC_PLAYER("music player","music player","music player")
+    MUSIC_PLAYER("music player","music player","music player"),
+    QR_SCAN("qr scan","qr scan","qr scan"),
     ;
 
     val screen: @Composable () -> Unit
@@ -107,6 +109,12 @@ enum class Destination(
             MUSIC_PLAYER ->{
                 {
                     MusicPlayerScreen()
+                }
+            }
+
+            QR_SCAN ->{
+                {
+                    QrScanPage()
                 }
             }
 
