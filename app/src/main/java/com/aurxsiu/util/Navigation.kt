@@ -47,6 +47,7 @@ import com.aurxsiu.util.screen.WifiQR.screen.QrScanPage
 import com.aurxsiu.util.screen.SongsScreen
 import com.aurxsiu.util.screen.TestSimpleFunctionScreen
 import com.aurxsiu.util.screen.ViewModelTestScreen_starter
+import com.aurxsiu.util.screen.WebDavScreen_starter
 import com.aurxsiu.util.screen.WifiQR.AppWifiQR
 import kotlinx.coroutines.CoroutineScope
 
@@ -74,7 +75,8 @@ enum class Destination(
     CLOCK1("clock1", "Clock1", "Clock1"),
     MUSIC_PLAYER("music player","music player","music player"),
     QR_SCAN("qr scan","qr scan","qr scan"),
-    WIFI_QR("wifi qr","wifi qr","wifi qr")
+    WIFI_QR("wifi qr","wifi qr","wifi qr"),
+    WEBDAV("webdav", "WebDAV", "WebDAV")
     ;
 
     val screen: @Composable () -> Unit
@@ -122,6 +124,12 @@ enum class Destination(
             WIFI_QR ->{
                 {
                     AppWifiQR()
+                }
+            }
+
+            WEBDAV ->{
+                {
+                    WebDavScreen_starter()
                 }
             }
 

@@ -1,8 +1,23 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
+
+// WebDAV 账号密码不写进源码,统一从本机的 local.properties(已在 .gitignore 中)读取
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
+fun localProperty(key: String): String =
+    localProperties.getProperty(key).orEmpty()
+        .replace("\\", "\\\\")
+        .replace("\"", "\\\"")
 
 android {
     namespace = "com.aurxsiu.util"
@@ -16,6 +31,10 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "WEBDAV_BASE_URL", "\"${localProperty("webdav.baseUrl")}\"")
+        buildConfigField("String", "WEBDAV_USERNAME", "\"${localProperty("webdav.username")}\"")
+        buildConfigField("String", "WEBDAV_PASSWORD", "\"${localProperty("webdav.password")}\"")
     }
 
     buildTypes {
@@ -36,6 +55,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -61,6 +81,9 @@ dependencies {
 
     //json解析
     implementation("com.google.code.gson:gson:2.9.0")
+
+    //WebDAV(需要发送 MKCOL 等自定义 HTTP 方法)
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
