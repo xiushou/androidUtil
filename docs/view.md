@@ -9,7 +9,9 @@
 应用密码: at729x4yjuhiart4
 ```
 
-相关路径: `/dav/aurxsiu/test.json`(对应网盘里的 `aurxsiu` 文件夹)
+相关路径:
+- `/dav/aurxsiu/test.json`(WebDAV 调试页)
+- `/dav/aurxsiu/memo.json`(桌面备忘录小组件,格式 `{"content":"..."}`;App 内编辑,小组件只读,每分钟同步一次)
 
 App 里这些信息不是写死在源码中的:它们放在本机 `local.properties` 的
 `webdav.baseUrl` / `webdav.username` / `webdav.password`(该文件已被 git 忽略),

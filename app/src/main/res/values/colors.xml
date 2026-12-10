@@ -7,4 +7,10 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- 备忘录小组件:米色 -->
+    <color name="memo_beige">#FFF7EFD8</color>
+    <color name="memo_border">#FFE3D4AE</color>
+    <color name="memo_text_title">#FF8A6D3B</color>
+    <color name="memo_text_content">#FF4A3F2A</color>
 </resources>

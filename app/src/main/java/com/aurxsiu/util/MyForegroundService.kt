@@ -13,6 +13,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.aurxsiu.util.NotificationChannels.SERVICE_CHANNEL_ID
+import com.aurxsiu.util.webdav.MemoSync
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -28,6 +29,7 @@ class MyForegroundService : Service() {
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var tickJob: Job? = null
+    private var memoJob: Job? = null
     private val timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -46,6 +48,16 @@ class MyForegroundService : Service() {
             }
         }
 
+        // 备忘录小组件每分钟从网盘同步一次
+        if (memoJob?.isActive != true) {
+            memoJob = serviceScope.launch {
+                while (isActive) {
+                    MemoSync.pullQuietly(this@MyForegroundService)
+                    delay(MEMO_SYNC_INTERVAL_MS)
+                }
+            }
+        }
+
         return START_STICKY
     }
 
@@ -55,6 +67,7 @@ class MyForegroundService : Service() {
 
     override fun onDestroy() {
         tickJob?.cancel()
+        memoJob?.cancel()
         serviceScope.cancel()
         Log.d(TAG, "Service destroyed")
         super.onDestroy()
@@ -88,6 +101,9 @@ class MyForegroundService : Service() {
         const val TAG = "AURXSIU_前台通知"
         const val NOTIFICATION_ID = 1
         const val REFRESH_INTERVAL_MS = 1000L
+
+        /** 备忘录同步间隔:每分钟一次。 */
+        const val MEMO_SYNC_INTERVAL_MS = 60_000L
     }
 }
 

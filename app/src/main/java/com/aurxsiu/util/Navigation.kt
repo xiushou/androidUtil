@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import com.aurxsiu.util.screen.AlbumScreen
 import com.aurxsiu.util.screen.ClockView
 import com.aurxsiu.util.screen.ComposePreviewList
+import com.aurxsiu.util.screen.MemoScreen_starter
 import com.aurxsiu.util.screen.MusicPlayerScreen
 import com.aurxsiu.util.screen.PlaylistScreen
 import com.aurxsiu.util.screen.WifiQR.screen.QrScanPage
@@ -76,7 +77,8 @@ enum class Destination(
     MUSIC_PLAYER("music player","music player","music player"),
     QR_SCAN("qr scan","qr scan","qr scan"),
     WIFI_QR("wifi qr","wifi qr","wifi qr"),
-    WEBDAV("webdav", "WebDAV", "WebDAV")
+    WEBDAV("webdav", "WebDAV", "WebDAV"),
+    MEMO("memo", "备忘录", "备忘录")
     ;
 
     val screen: @Composable () -> Unit
@@ -130,6 +132,12 @@ enum class Destination(
             WEBDAV ->{
                 {
                     WebDavScreen_starter()
+                }
+            }
+
+            MEMO ->{
+                {
+                    MemoScreen_starter()
                 }
             }
 

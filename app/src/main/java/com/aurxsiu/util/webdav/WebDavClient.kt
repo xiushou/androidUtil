@@ -16,7 +16,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 object WebDavClient {
 
     private const val FOLDER_NAME = "aurxsiu"
-    private const val FILE_NAME = "test.json"
+    private const val TEST_FILE_NAME = "test.json"
+    private const val MEMO_FILE_NAME = "memo.json"
 
     private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
 
@@ -34,7 +35,11 @@ object WebDavClient {
         get() = baseUrl() + FOLDER_NAME + "/"
 
     val fileUrl: String
-        get() = folderUrl + FILE_NAME
+        get() = folderUrl + TEST_FILE_NAME
+
+    /** 备忘录文件,由桌面小组件展示(只读),在 App 里编辑。 */
+    val memoUrl: String
+        get() = folderUrl + MEMO_FILE_NAME
 
     private fun baseUrl(): String {
         val configured = BuildConfig.WEBDAV_BASE_URL.trim()
@@ -58,8 +63,8 @@ object WebDavClient {
     }
 
     /** 文件不存在时返回 null。 */
-    fun readFile(): String? {
-        val request = newRequest(fileUrl).get().build()
+    fun readFile(url: String = fileUrl): String? {
+        val request = newRequest(url).get().build()
         client.newCall(request).execute().use { response ->
             return when (response.code) {
                 200 -> response.body?.string().orEmpty()
@@ -70,8 +75,8 @@ object WebDavClient {
     }
 
     /** 写入文件,返回服务器状态码。 */
-    fun writeFile(content: String): Int {
-        val request = newRequest(fileUrl)
+    fun writeFile(content: String, url: String = fileUrl): Int {
+        val request = newRequest(url)
             .put(content.toRequestBody(JSON_MEDIA_TYPE))
             .build()
         client.newCall(request).execute().use { response ->
