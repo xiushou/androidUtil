@@ -23,10 +23,6 @@ object MemoRepository {
         return decode(raw)
     }
 
-    /** 只读当前内容;文件不存在时返回 null(不创建)。 */
-    fun readIfExists(): String? =
-        WebDavClient.readFile(WebDavClient.memoUrl)?.let(::decode)
-
     /** 把内容写回网盘。 */
     fun save(content: String) {
         WebDavClient.ensureFolder()
